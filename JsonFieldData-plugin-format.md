@@ -33,6 +33,14 @@ There is no guidance for the `PluginAssemblyQualifiedTypeName` property, other t
 }
 ```
 
+# Where is the property-by-property documentation?
+
+There are about 200 properties of field data items which can be set by the framework. Not all of them are explicitly documented yet, but most that are not documented should have a property name and context that maps exactly to what you see in the Field Data Editor browser page.
+
+This is still an open issue, so here the documentation that currently exists, aside from this page:
+- The [DataModel](../tree/master/docs#data-model) section of the framework documentation guide
+- The [Tabular CSV plugin wiki](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/Tabular-CSV-plugin-overview), which documents most of the quirks of these 200 properties. That wiki should provide useful guidance on the special enumerated string values and configurable picklists values.
+
 # Known quirks in the JSON format
 
 If you have captured a JSON document from another plugin or from the FieldVisitHotFolderService and are trying to reverse-engineer something compatible, there are a few quirks to keep in mind, to avoid grief down the road.
