@@ -42,3 +42,19 @@ The difficulty arrives when both V1 and V2 have a only-one-per-visit activity.
 
 ### Discharge activities - Hard
 
+A discharge activity is a discharge summary (all the values documented [here](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/DischargeActivity) including the gage height measurements, quality metadata, and any adjustments) PLUS one or more channel measurements of the 5 specific measurement types (PointVelocity, ADCP, Volumetric, Flume, or Other).
+
+Merging together discharge activities is difficult because of a few factors:
+- A visit can have any number of discharges, and each discharge can have 1 or more channel measurements (even though a single channel measurement per discharge is the rule for 99.9% of all discharge measurements).
+- Often customers will have two different files of the same measurement, with different levels of detail.
+  - a summary CSV that says Stage=12.5 m and Discharge=100 m^3/s at noon
+  - a detailed FlowTracker2 measurements showing the entire point-velocity cloud for all 30 segments that yield the 100 m^3/s discharge at noon
+  - often the timestamps within each file are close, but not exact matches.
+
+This two-files-same-measurement-at-different-detail-levels is the most common scenario that our customers ask about. Ideally we want to merge the two measurements into a single discharge measurement, and we don't have a great way to reliably distinguish between a detailed measurement that only supplements the summary info (but uses different times) rather than being a separate measurement that the hydrologist didn't like and quickly redid.
+
+In other words, the FlowTracker2 file that we are trying to merge was a hiccup, and the hydrologist is about to upload a second FlowTracker2 measurement that is the real measurement that yields 100 m^3/s.
+
+Real world field visit data is quite messy, and we haven't quite got a decent story for intelligently combing values from the same measurement and ignoring the noise from other measurements.
+
+That is the hard problem preventing visit merge from being automatic without human intervention.
