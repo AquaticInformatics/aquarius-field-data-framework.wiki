@@ -1,3 +1,5 @@
+Note: If you want to use the [TabularCsv plugin](https://github.com/AquaticInformatics/tabular-field-data-plugin#tabular-csv-field-data-plugin) from inside the MultiFile plugin, you'll need to use the [[MultiFile.Configurator.exe] tool in order to expose your TabularCsv TOML configurations through the MultiFile parsing sequence.
+
 ## Why MultiFile?
 
 The [MultiFile plugin](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/MultiFile#multifile-field-data-plugin) exists because field visit data can often arrive in multiple file formats (eg. A FlowTracker2 measurement file, plus some custom field visit CSV from your organization). If both bits of field data occured on Wednesday at the same location, ideally you want both activities represented as a single AQTS field visit.
