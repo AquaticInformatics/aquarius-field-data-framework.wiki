@@ -1,0 +1,1 @@
+The [MultiFile.Configurator.exe tool](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/MultiFile.Configurator#multifileconfiguratorexe) helps you quickly configure the [[MultiFile]] plugin
