@@ -1,4 +1,4 @@
-Note: If you want to use the [TabularCsv plugin](https://github.com/AquaticInformatics/tabular-field-data-plugin#tabular-csv-field-data-plugin) from inside the MultiFile plugin, you'll need to use the [[MultiFile.Configurator.exe] tool in order to expose your TabularCsv TOML configurations through the MultiFile parsing sequence.
+Note: If you want to use the [TabularCsv plugin](https://github.com/AquaticInformatics/tabular-field-data-plugin#tabular-csv-field-data-plugin) from inside the MultiFile plugin, you'll need to use the [[MultiFile.Configurator.exe]] tool in order to expose your TabularCsv TOML configurations through the MultiFile parsing sequence.
 
 ## Why MultiFile?
 
