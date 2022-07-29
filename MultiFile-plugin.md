@@ -1,6 +1,6 @@
 ## Why MultiFile?
 
-The MultiFile plugin exists because field visit data can often arrive in multiple file formats (eg. A FlowTracker2 measurement file, plus some custom field visit CSV from your organization). If both bits of field data occured on Wednesday at the same location, ideally you want both activities represented as a single AQTS field visit.
+The [MultiFile plugin](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/MultiFile#multifile-field-data-plugin) exists because field visit data can often arrive in multiple file formats (eg. A FlowTracker2 measurement file, plus some custom field visit CSV from your organization). If both bits of field data occured on Wednesday at the same location, ideally you want both activities represented as a single AQTS field visit.
 
 This scenario (the same day, same location, but different source data files) is what we call [[the visit merge problem]], and it isn't quite clear how to solve it for all possible customers, so AQTS doesn't allow it out of the box.
 
