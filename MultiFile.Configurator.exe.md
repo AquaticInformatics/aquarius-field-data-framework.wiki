@@ -3,6 +3,7 @@ The [MultiFile.Configurator.exe tool](https://github.com/AquaticInformatics/aqua
 - The tool creates a duplicate setting for each delegate plugin that the MultiFile plugin is able to "see". The MultiFile plugin then uses these settings when it launches each delegate plugin to parse candidate files correctly.
 - The tool should be run whenever the settings for a delegate plugin are changed.
 - The generated config setting can be manually edited for finer control over the MultiFile plugin behavior.
+- Yep, this all feels very brittle. But that's why the Applications Engineering group made this tool, to try to automate the effort of keeping these settings in sync.
 
 | SettingGroup | SettingKey | SettingValue | Description |
 |---|---|---|---|
@@ -43,6 +44,8 @@ MultiFile.Configurator.exe -server=doug-vm2019 -GenerateForExternalUse=true -Jso
 14:42:32.502 INFO  - Saved generated configuration to 'MySettings.json'.
 ```
 
+The generated JSON will just have duplicate settings, priorities, and expected plugin paths for all the configured plugins on the app server.
+
 Configure the FVHFS to use this JSON file via the `/PluginSettings=MultiFile=Config=@somepath\MySettings.json` option to allow FVHFS to supply that one setting to the MultiFile plugin, which will in turn use those settings for the appropriate delegate plugins also running within the FVHFS.
 
 # JSON Configuration
@@ -63,7 +66,14 @@ Configure the FVHFS to use this JSON file via the `/PluginSettings=MultiFile=Con
 ```
 
 ### The `Plugins[i].Path` property
+
+The **Path** property can be:
+- blank/missing (which causes the [`Plugin[i].Settings`](#the-pluginsisettings-property) property to be treated slighty differently)
+- the filename of a *.plugin file, with no directory component. (eg. `"TabularCsv.plugin"` or `"SxSPro.plugin"`)
+- an absolute path to the extracted plugin folder on the app server (eg. `"C:\ProgramData\Aquatic Informatics\AQUARIUS Server\FieldDataPlugins\343af51d4e2ef249bc2f23b2b072e02f4254a1d0cdaed03c031c64de19132a28"`)
+
 ### The `Plugins[i].PluginPriority` property
+
 ### The `Plugins[i].Settings` property
 
 ### Set `Verbose` to `true` to trace through the plugin logic
