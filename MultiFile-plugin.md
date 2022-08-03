@@ -14,18 +14,18 @@ The basic processing pipeline for the MultiFile plugin is:
 - Exit with `CannotParse` if the file to be parsed is not a ZIP archive.
 - Exit with `CannotParse`  if the ZIP archive contains any nested folders or files nested in folders.
 - Exit with `CannotParse`  if the ZIP archive does not contain any files at the root of the archive.
-- Discover the delegate plugins, either from its own "Config" setting, or by inspecting adjacent folders if the Config setting is blank/empty.
+- Discover the delegate plugins, either from its own ["Config" setting](#configuring-the-multifile-plugin), or by inspecting adjacent folders if the Config setting is blank/empty.
 - Exit with `CannotParse`  if no delegate plugins are discovered.
-- Order the delegate plugins by PluginPriority, from lowest value to highest value
+- Order the delegate plugins by PluginPriority, from lowest value to highest value.
 - For each file in the ZIP archive:
     - For each delegate plugin:
-        - Try to parse the file using the delegate plugin
-        - If the delegate plugin returns returns `SuccessfullyParsedAndDataValid`, then save the created visit in memory
-    - Exit with `CannotParse` if no delegate plugin can parse the file
-- Exit with `CannotParse` if no visits have been parsed
-- Combine any same-day/same-location in-memory visits into a single visit for that day, adjusting the visit start/end times to contain all the activities
-- Send all the combined visits into the plugin framework
-- Exit with `SuccessfullyParsedAndDataValid` 
+        - Try to parse the file using the delegate plugin.
+        - If the delegate plugin returns returns `SuccessfullyParsedAndDataValid`, then save the created visit in memory.
+    - Exit with `CannotParse` if no delegate plugin can parse the file.
+- Exit with `CannotParse` if no visits have been parsed.
+- Combine any same-day/same-location in-memory visits into a single visit for that day, adjusting the visit start/end times to contain all the activities.
+- Send all the combined visits into the plugin framework.
+- Exit with `SuccessfullyParsedAndDataValid`.
 
 ## Configuring the MultiFile plugin
 
@@ -39,7 +39,9 @@ Configurable plugins include:
 - [OTT QReview](https://github.com/AquaticInformatics/ott-qreview-field-data-plugin) has default behaviour which can be configured.
 - [AquaCalc 5000](https://github.com/AquaticInformatics/aquacalc-5000-field-data-plugin) has default behaviour which can be configured.
 - [Water Survey Canada eHSN](https://github.com/AquaticInformatics/eHSN-field-data-plugin) has default behaviour which can be configured.
-If you use an plugin which requires configuration settings (
+
+If you use an plugin which requires configuration settings AND you need to use the MultiFile plugin to combine data from separate field visit files, then you will need to use the [[MultiFile.Configurator.exe]] tool to expose the delegate plugin settings through the MultiFile context.
+
 ## Why MultiFile?
 
 The [MultiFile plugin](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/MultiFile#multifile-field-data-plugin) exists because field visit data can often arrive in multiple file formats (eg. A FlowTracker2 measurement file, plus some custom field visit CSV from your organization). If both bits of field data occured on Wednesday at the same location, ideally you want both activities represented as a single AQTS field visit.
@@ -56,13 +58,6 @@ This isn't the end of the world by any means. Your discharge measurements from m
 
 The only quirk that results is your field visit approval workflow will require a bit more due diligence. If your technicians are used to answering the question "Is the Wednesday visit approved?" then they will need to see if more than one visit occurs on Wednesday. That isn't too hard to do, but it is subtle and error prone.
 
-Using the MultiPlugin just reduces the chance that more than one Wednesday visit will be created when importing your field visit data.
-You could just upload the two Wednesday files individually to AQTS. This will work, but your location will be left with two separate visits, both on Wednesday. AQTS will continue to operate correctly.
-
-But having more than one visit on any given day can confuse your organization's workflow, especially when dealing with approval workflows.
-
-You can no longer quickly answer the question of "Is the Wednesday visit approved?", since "the Wednesday visit" might not be correct. You may have more than one Wednesday visit, from different source files, and each visit can have a different approval status.
-
 So the MultiFile plugin was created by the Aquatic Informatics Applications Engineering team to reduce the chances that two Wednesday visits are created.
 
 ## Can I use MultiFile to merge new data with existing FV data?
@@ -73,5 +68,6 @@ MultiFile can only be used when all the FV data you want to import doesn't yet e
 - Field data plugins do not have access to any other field data or most other parts of the system.
 - Field data plugins can only read the input file content and decide how to transform that content into a new set of AQTS field visits.
 
-So the MultiFile plugin looks only at its input file (the ZIP archive) and attempts to do its from there.
+Once the core AQTS product solves the [[the visit merge problem]], then the MultiFile plugin can be disabled.
 
+As of AQTS 2022.2, the MultiFile plugin is still required for some organization workflows.
