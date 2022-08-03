@@ -69,7 +69,7 @@ Configure the FVHFS to use this JSON file via the `/PluginSettings=MultiFile=Con
 
 The **Path** property can be:
 - blank/missing (which causes the [`Plugin[i].Settings`](#the-pluginsisettings-property) property to be treated slighty differently)
-- the filename of a *.plugin file, with no directory component. (eg. `"TabularCsv.plugin"` or `"SxSPro.plugin"`)
+- the filename of a *.plugin file, with no directory component. (eg. `"TabularCsv.plugin"` or `"SxSPro.plugin"`) This is the preferred approach for running the within the FieldVisitHotFolderService context.
 - an absolute path to the extracted plugin folder on the app server (eg. `"C:\ProgramData\Aquatic Informatics\AQUARIUS Server\FieldDataPlugins\343af51d4e2ef249bc2f23b2b072e02f4254a1d0cdaed03c031c64de19132a28"`)
 
 ### The `Plugins[i].PluginPriority` property
@@ -82,6 +82,13 @@ The **PluginPriority** property is optional, and if omitted will default to 0. I
 - PluginPriority values do not need to be consecutive. It is totally fine to have gaps, with say the TabularCsv plugin running at priority 10 and the QRev plugin running next at priority 200.
 
 ### The `Plugins[i].Settings` property
+
+The **Settings** dictionary has key/value pairs which are fed to each of the delegate plugins.
+
+The format of the key depends on whether the [`Plugin[i].Path`](#the-pluginsipath-property) is blank/empty or not.
+
+- When the **Path** is blank/empty, the **Setting** keys use the `{DelegatePluginFolderName}-{Key}` pattern. The MultiFile plugin will strip out the `{DelegatePluginFolderName}-` prefix from the key, so that the delegate plugin will only see the `{Key}` as usual.
+- When the **Path** not blank/empty, then the delegate plugin is already know, so the **Setting** key/value pairs are used as-is.
 
 ### Set `Verbose` to `true` to trace through the plugin logic
 
