@@ -7,20 +7,63 @@ The [MultiFile.Configurator.exe tool](https://github.com/AquaticInformatics/aqua
 |---|---|---|---|
 | `FieldDataPluginConfig-MultiFile` | `Config` | The JSON document described in the [JSON configuration](#json-configuration) section. | All the settings for delegate plugins are stored within this one setting. |
 
+# Use case 1 - Configuring `MultiFile` to run on the app server
+
+This is main expected use case, where a customer creates a ZIP of two or more field visit files with data for the same day and location.
+
+The customer is using MultiFile to ensure that all the same-day-same-location data from all the files just create a single visit, instead of one visit per file, and the ZIP files are being uploaded directly to Springboard.
+
+Just launch the tool with credentials for your app server, and the tool will create a setting with **Group**=`FieldDataPluginConfig-MultiFile` **Key**=`Config` and a Value property generated from all the enabled and configured plugins on the app server.
+
+```
+MultiFile.Configurator.exe -server=doug-vm2019
+
+11:58:07.532 INFO  - Connecting to doug-vm2019 ...
+11:58:16.161 INFO  - Connected to doug-vm2019 (2022.1.85.0) as admin
+11:58:16.306 INFO  - Saving generated configuration to the app server ...
+11:58:16.308 INFO  - Creating new MultiFile Config setting ...
+11:58:16.471 INFO  - Saved generated configuration to the app server.
+```
+
+# Use case 2 - Configuring `MultiFile` to run externally
+
+This use case is typical for the [FieldVisitHotFolderService](https://github.com/AquaticInformatics/aquarius-field-data-framework/blob/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service), where the FVHFS is running some plugins locally, outside of the app server.
+
+The `-GenerateForExternalUse=true` and `-JsonPath=`_somePath_ options are used to generate a JSON file that can be fed into the FVHFS for its local copy of MultiFile. The JSON will contain the plugin priorities and settings from all enabled plugins on the AQTS app server.
+
+```
+MultiFile.Configurator.exe -server=doug-vm2019 -GenerateForExternalUse=true -JsonPath=MySettings.json
+
+14:42:31.813 WARN  - Disabling /SaveOnServer=true since /GenerateForExternalUse=true
+14:42:31.825 INFO  - Connecting to doug-vm2019 ...
+14:42:32.423 INFO  - Connected to doug-vm2019 (2022.1.85.0) as admin
+14:42:32.502 INFO  - Saved generated configuration to 'MySettings.json'.
+```
+
+Configure the FVHFS to use this JSON file via the `/PluginSettings=MultiFile=Config=@somepath\MySettings.json` option to allow FVHFS to supply that one setting to the MultiFile plugin, which will in turn use those settings for the appropriate delegate plugins also running within the FVHFS.
+
 # JSON Configuration
 
 ```json
 {
     "Plugins": [
+        {
+            "Path": "path to installed folder or *.plugin file",
+            "PluginPriority": 0,
+            "Settings": {
+                "Key": "value"
+            }
+        }
     ],
     "Verbose": false
 }
 ```
 
-The Verbose boolean setting defaults to `false`. When `true`, the MultiFile plugin will log a bit more information about the delegate plugins it discovers and their location. When MultiFile is run on the AQTS app server, the extra log lines will end up in `FieldDataPluginFramework.log`. When MultiFile is run from the [FieldVisitHotFolderService](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service), then extra log lines will end up in `FieldVisitHotFolderService.log`.
+### The `Plugins[i].Path` property
+### Set `Verbose` to `true` to trace through the plugin logic
 
-# Use case 1 - MultiFile on the app server
+The **Verbose** boolean setting defaults to `false`. When `true`, the MultiFile plugin will log a bit more information about the delegate plugins it discovers and their location. The effect of the MultiFile plugin isn't changed by the value of the **Verbose** setting, but it can be useful to trace through the logic when files are not parsing as expected.
 
-# Use case 2 - MultiFile running externally
+When MultiFile is run on the AQTS app server, the extra log lines will end up in `FieldDataPluginFramework.log`. When MultiFile is run from the [FieldVisitHotFolderService](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service), then extra log lines will end up in `FieldVisitHotFolderService.log`.
 
 
