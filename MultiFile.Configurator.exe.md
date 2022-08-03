@@ -2,6 +2,7 @@ The [MultiFile.Configurator.exe tool](https://github.com/AquaticInformatics/aqua
 
 - The tool creates a duplicate setting for each delegate plugin that the MultiFile plugin is able to "see". The MultiFile plugin then uses these settings when it launches each delegate plugin to parse candidate files correctly.
 - The tool should be run whenever the settings for a delegate plugin are changed.
+- The generated config setting can be manually edited for finer control over the MultiFile plugin behavior.
 
 | SettingGroup | SettingKey | SettingValue | Description |
 |---|---|---|---|
@@ -24,6 +25,8 @@ MultiFile.Configurator.exe -server=doug-vm2019
 11:58:16.308 INFO  - Creating new MultiFile Config setting ...
 11:58:16.471 INFO  - Saved generated configuration to the app server.
 ```
+
+The generated JSON will just have duplicate settings for all the configured plugins on the app server. The JSON won't have [`Plugins[i].Path`](#the-pluginsipath-property) or [`Plugins[i].PluginPriority`](#the-pluginsipluginpriority-property) properties. It will only contain [`Plugin[i].Settings`](#the-pluginsisettings-property) collections.
 
 # Use case 2 - Configuring `MultiFile` to run externally
 
@@ -60,6 +63,9 @@ Configure the FVHFS to use this JSON file via the `/PluginSettings=MultiFile=Con
 ```
 
 ### The `Plugins[i].Path` property
+### The `Plugins[i].PluginPriority` property
+### The `Plugins[i].Settings` property
+
 ### Set `Verbose` to `true` to trace through the plugin logic
 
 The **Verbose** boolean setting defaults to `false`. When `true`, the MultiFile plugin will log a bit more information about the delegate plugins it discovers and their location. The effect of the MultiFile plugin isn't changed by the value of the **Verbose** setting, but it can be useful to trace through the logic when files are not parsing as expected.
