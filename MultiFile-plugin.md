@@ -1,4 +1,4 @@
-The MultiFile plugin allows you import a ZIP archive of field data files intended for other plugins already enabled on your AQTS app server.
+The [MultiFile plugin](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/MultiFile#multifile-field-data-plugin) allows you import a ZIP archive of field data files intended for other plugins already enabled on your AQTS app server.
 
 The main benefit of the MultiFile plugin is that it can intercept same-day/same-location visit activities, combine them into a single visit, and import the combined result into AQTS.
 
