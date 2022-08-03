@@ -74,6 +74,13 @@ The **Path** property can be:
 
 ### The `Plugins[i].PluginPriority` property
 
+The **PluginPriority** property is optional, and if omitted will default to 0. It will only be used when the **Path** property is not blank/empty.
+
+- The first delegate plugin to successfully parse a file "wins" and no other delegate plugins will be run.
+- Delegate plugins will be run from lowest PluginPriority value to the highest value.
+- Delegate plugins at the same priority value will be run at essentially a random order. That is usually fine.
+- PluginPriority values do not need to be consecutive. It is totally fine to have gaps, with say the TabularCsv plugin running at priority 10 and the QRev plugin running next at priority 200.
+
 ### The `Plugins[i].Settings` property
 
 ### Set `Verbose` to `true` to trace through the plugin logic
