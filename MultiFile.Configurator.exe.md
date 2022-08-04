@@ -2,8 +2,9 @@ The [MultiFile.Configurator.exe tool](https://github.com/AquaticInformatics/aqua
 
 - The tool creates a duplicate setting for each delegate plugin that the MultiFile plugin is able to "see". The MultiFile plugin then uses these settings when it launches each delegate plugin to parse candidate files correctly.
 - The tool should be run whenever the settings for a delegate plugin are changed.
-- The generated config setting can be manually edited for finer control over the MultiFile plugin behavior.
-- Yep, this all feels very brittle. But that's why the Applications Engineering group made this tool, to try to automate the effort of keeping these settings in sync.
+- The generated config setting can be manually edited for finer control over the behaviour of the MultiFile plugin or any of the delegate plugins it uses.
+
+Yep, this all feels very brittle. But that's why the Applications Engineering group made this tool, to try to automate the effort of keeping these settings in sync. Our hope is that most customers who need to use the MultiFile plugin can use the `MultiFile.Configurator.exe` tool to automatically configure the MultiFile plugin to match their other configurations.
 
 | SettingGroup | SettingKey | SettingValue | Description |
 |---|---|---|---|
@@ -74,7 +75,9 @@ The **Path** property can be:
 
 ### The `Plugins[i].PluginPriority` property
 
-The **PluginPriority** property is optional, and if omitted will default to 0. It will only be used when the **Path** property is not blank/empty.
+The **PluginPriority** property is optional, and will only be used when the **Path** property is not blank/empty.
+
+If omitted, the delegate plugin will default to `int.MaxValue`, causing the plugin to run las, after all other delegate plugins have a chance to parse a file.
 
 - The first delegate plugin to successfully parse a file "wins" and no other delegate plugins will be run.
 - Delegate plugins will be run from lowest PluginPriority value to the highest value.
@@ -85,15 +88,15 @@ The **PluginPriority** property is optional, and if omitted will default to 0. I
 
 The **Settings** dictionary has key/value pairs which are fed to each of the delegate plugins.
 
+When a plugin is running directly with AQTS, and not as a delegate, the settings for a plugin are pulled from the group whose name matches the `FieldDataPlugin-{PluginFolderName}` group. All the key/value pairs within the group are made available to the plugin.
+
 The format of the key depends on whether the [`Plugin[i].Path`](#the-pluginsipath-property) is blank/empty or not.
 
 - When the **Path** is blank/empty, the **Setting** keys use the `{DelegatePluginFolderName}-{Key}` pattern. The MultiFile plugin will strip out the `{DelegatePluginFolderName}-` prefix from the key, so that the delegate plugin will only see the `{Key}` as usual.
-- When the **Path** not blank/empty, then the delegate plugin is already know, so the **Setting** key/value pairs are used as-is.
+- When the **Path** not blank/empty, then the delegate plugin is already known, so the **Setting** key/value pairs are used as-is.
 
 ### Set `Verbose` to `true` to trace through the plugin logic
 
 The **Verbose** boolean setting defaults to `false`. When `true`, the MultiFile plugin will log a bit more information about the delegate plugins it discovers and their location. The effect of the MultiFile plugin isn't changed by the value of the **Verbose** setting, but it can be useful to trace through the logic when files are not parsing as expected.
 
 When MultiFile is run on the AQTS app server, the extra log lines will end up in `FieldDataPluginFramework.log`. When MultiFile is run from the [FieldVisitHotFolderService](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service), then extra log lines will end up in `FieldVisitHotFolderService.log`.
-
-
