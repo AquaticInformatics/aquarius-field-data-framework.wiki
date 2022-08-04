@@ -70,9 +70,11 @@ The two main use cases are:
 - enabling the MultiFile plugin to [run on the AQTS app server](#use-case-1---configuring-multifile-to-run-on-the-app-server).
 - [running the MultiFile plugin externally](#use-case-2---configuring-multifile-to-run-externally), as part of a FieldVisitHotFolderService workflow.
 
-Both examples will try to configure a that uses the `MultiFile` plugin to import ZIPs of FlowTracker2 measurements (*.ft files) and a CSV of other parameter readings, using a TabularCsv configuration.
+Both examples will try to configure a that uses the `MultiFile` plugin to import ZIPs of:
+- FlowTracker2 measurements (*.ft files) with a 95% confidence interval ISO uncertainty, instead of the deafult 68% confidence interval.
+- a CSV of other parameter readings, using a TabularCsv configuration.
 
-The custom CSV looks like this:
+The custom CSV for readings looks like this:
 
 ```csv
 Location, Time, Value, ParameterId, UnitId
@@ -94,10 +96,10 @@ UnitId = '@UnitId'
 
 On the AQTS app server, there are two settings for these plugins:
 
-| SettingGroup | SettingKey | SettingValue | Notes |
-|---|---|---|---|
-| `FieldDataPluginConfig-FlowTracker2` | `IsoUncertaintyScalar` | `1.96` | This value scales the ISO uncertainty to a 95% confidence interval, instead of the default 68% confidence interval |
-| `FieldDataPluginConfig-TabularCsv` | `SimpleReadings` | `Location = '@Location'\nTime = ` ... | The multi-line TOML configuration. |
+| SettingGroup | SettingKey | SettingValue |
+|---|---|---|
+| `FieldDataPluginConfig-FlowTracker2` | `IsoUncertaintyScalar` | `1.96` |
+| `FieldDataPluginConfig-TabularCsv` | `SimpleReadings` | `Location = '@Location'\nTime = ` ... |
 
 ## Use case 1 - Configuring `MultiFile` to run on the app server
 
